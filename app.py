@@ -59,7 +59,7 @@ def signin():
         connection = pymysql.connect(host="localhost",user="root",password="",database="sokogardenonline")
 
         # Create a cursor
-        cursor = connection.cursor()
+        cursor = connection.cursor(pymysql.cursors.DictCursor)
 
         # structure the sql query that will check whether the email and the password are correct
         sql = "SELECT * FROM users WHERE email = %s AND password = %s"
